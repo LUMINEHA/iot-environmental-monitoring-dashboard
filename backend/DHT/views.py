@@ -25,6 +25,7 @@ def dashboard(request):
     
     return render(request, "dashboard.html", context)
 
+@login_required
 def latest_json(request):
     # Fournit la dernière mesure en JSON (sans passer par api.py)
     # Appliquer les filtres de date si présents
