@@ -24,7 +24,7 @@
       <a href="/graph_hum/" class="nav-btn">💧 Humidité</a>
       <a href="/graph_combined/" class="nav-btn">📊 Combiné</a>
       <a href="/incident/archive/" class="nav-btn">📋 Archives</a>
-      <a href="/admin/" class="nav-btn active">⚙️ Admin</a>
+      <a href="/panel/" class="nav-btn active">⚙️ Admin</a>
     </div>
 
     <!-- Manage Incidents Section -->
@@ -194,7 +194,7 @@
         formData.append('csrfmiddlewaretoken', getCookie('csrftoken'));
         
         // Send the request
-        fetch('/admin/', {
+        fetch('/panel/', {
           method: 'POST',
           body: formData
         })
@@ -251,7 +251,7 @@
       }
       
       try {
-        const response = await fetch('/admin/', {
+        const response = await fetch('/panel/', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',

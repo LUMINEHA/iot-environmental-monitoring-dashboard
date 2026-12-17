@@ -19,7 +19,7 @@ urlpatterns = [
     path("export/csv/", views.export_sensor_data_csv, name="export_sensor_data_csv"),
     path("export/json/", views.export_sensor_data_json, name="export_sensor_data_json"),
     path("graph_combined/", views.graph_combined, name="graph_combined"),
-    path("admin/", views.admin_panel, name="admin_panel"),
+    path("panel/", views.admin_panel, name="admin_panel"),
     path("login/", views.login_view, name="login"),
     path("logout/", views.logout_view, name="logout"),
 

@@ -178,6 +178,22 @@ class AdminPanelTests(TestCase):
         panel = self.client.get(response["Location"])
         self.assertTemplateUsed(panel, "admin_panel.html")
 
+    def test_staff_can_create_operator_from_panel(self):
+        self.client.force_login(self.staff)
+        response = self.client.post(reverse("admin_panel"), {
+            "username": "newop", "email": "newop@example.com", "password": "pw-for-tests-123",
+        })
+        self.assertEqual(response.json()["status"], "success")
+        self.assertTrue(User.objects.filter(username="newop", is_staff=False).exists())
+
+    def test_staff_can_delete_incident_from_panel(self):
+        self.client.force_login(self.staff)
+        incident = Incident.objects.create(is_open=False)
+        response = self.client.post(reverse("admin_panel"),
+                                    {"delete_incident": "1", "incident_id": incident.pk})
+        self.assertEqual(response.status_code, 204)
+        self.assertFalse(Incident.objects.exists())
+
     def test_non_staff_cannot_open_admin_panel(self):
         User.objects.create_user("operator", password="pw-for-tests-123")
         self.client.login(username="operator", password="pw-for-tests-123")
