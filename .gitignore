@@ -24,3 +24,7 @@ db.sqlite3-journal
 .vscode/
 Thumbs.db
 .DS_Store
+
+# Local demo accounts
+.demo-credentials.txt
+
