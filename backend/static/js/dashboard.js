@@ -143,13 +143,22 @@ async function fetchIncidentStatus(){
   return await res.json();
 }
 
+// Django rejects POST requests without the CSRF token stored in the "csrftoken" cookie
+function getCookie(name) {
+  const match = document.cookie.match(new RegExp("(^|;\\s*)" + name + "=([^;]*)"));
+  return match ? decodeURIComponent(match[2]) : null;
+}
+
 async function saveOperator(op){
   const ack = document.getElementById(op+"_ack").checked;
   const comment = document.getElementById(op+"_comment").value;
 
   const res = await fetch("/incident/update/", {
     method: "POST",
-    headers: {"Content-Type":"application/json"},
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": getCookie("csrftoken")
+    },
     body: JSON.stringify({
       op: op === "op1" ? 1 : op === "op2" ? 2 : 3,
       ack: ack,
