@@ -191,13 +191,13 @@ cd backend
 python manage.py test DHT
 ```
 
-**Result (local run, Windows, Python 3.13, Django 5.2.20): 24 tests, all passing.**
+**Result (local run, Windows, Python 3.13, Django 5.2.20): 25 tests, all passing.**
 
 | Area | What is verified |
 |---|---|
 | Access control | Pages, API and latest reading require login; non-staff users cannot open the admin panel |
 | Incident logic | Open, update (counter, max), close, lower limit, boundary values |
-| Alerts | Email, Telegram and WhatsApp triggered out of range; no email without recipient; a failing channel does not lose the reading |
+| Alerts | Email, Telegram and WhatsApp triggered out of range; no email without recipient; a failing channel does not lose the reading; a non-UTF-8 console does not break alerts |
 | Operators | Acknowledgement saved; rejected without open incident; CSRF token required and sent by the dashboard script |
 | Exports | Sensor CSV, JSON with date filter, incident CSV |
 | Admin panel | Staff login reaches the panel; operator creation; incident deletion |

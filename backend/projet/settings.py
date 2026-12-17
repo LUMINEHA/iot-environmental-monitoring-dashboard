@@ -152,3 +152,13 @@ WHATSAPP_RECIPIENT = config("WHATSAPP_RECIPIENT", default="")
 # and trigger alerts.
 TEMP_MIN_OK = config("TEMP_MIN_OK", default=0.0, cast=float)
 TEMP_MAX_OK = config("TEMP_MAX_OK", default=8.0, cast=float)
+
+# Logging: show alert activity of the DHT app in the server console
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {
+        "DHT": {"handlers": ["console"], "level": config("DHT_LOG_LEVEL", default="INFO")},
+    },
+}

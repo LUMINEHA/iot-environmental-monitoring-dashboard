@@ -1,3 +1,4 @@
+import logging
 from rest_framework import generics
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -11,6 +12,8 @@ from .serializers import Dht11Serializer, IncidentSerializer
 
 # Importez les fonctions depuis utils.py
 from .utils import send_telegram, send_whatsapp_alert
+
+logger = logging.getLogger(__name__)
 
 # Acceptable range, configured in settings / .env
 MIN_OK = settings.TEMP_MIN_OK
@@ -84,7 +87,7 @@ class Dhtviews(generics.CreateAPIView):
 
         # === ALERTES EMAIL/TELEGRAM/WHATSAPP ===
         if t > ALERT_THRESHOLD or t < MIN_OK:
-            print(f"🚨 Température hors norme détectée: {t}°C (seuil: >{ALERT_THRESHOLD}°C ou <{MIN_OK}°C)")
+            logger.info(f"🚨 Température hors norme détectée: {t}°C (seuil: >{ALERT_THRESHOLD}°C ou <{MIN_OK}°C)")
 
             # 1) Email (skipped when no recipient is configured)
             try:
@@ -102,9 +105,9 @@ Date/Heure: {obj.dt}""",
                     recipient_list=settings.ALERT_EMAIL_RECIPIENTS,
                     fail_silently=False,
                 )
-                print("✅ Email envoyé avec succès")
+                logger.info("✅ Email envoyé avec succès")
             except Exception as e:
-                print(f"❌ Erreur email: {e}")
+                logger.warning(f"❌ Erreur email: {e}")
 
             # 2) Telegram
             try:
@@ -118,11 +121,11 @@ Date/Heure: {obj.dt}""",
 La température est hors des limites normales."""
 
                 if send_telegram(telegram_msg):
-                    print("✅ Telegram envoyé avec succès")
+                    logger.info("✅ Telegram envoyé avec succès")
                 else:
-                    print("❌ Erreur Telegram")
+                    logger.warning("❌ Erreur Telegram")
             except Exception as e:
-                print(f"❌ Exception Telegram: {e}")
+                logger.warning(f"❌ Exception Telegram: {e}")
 
             # 3) WhatsApp
             try:
@@ -136,13 +139,13 @@ La température est hors des limites normales."""
 La température est hors des limites normales."""
 
                 if send_whatsapp_alert(whatsapp_msg):
-                    print("✅ WhatsApp envoyé avec succès")
+                    logger.info("✅ WhatsApp envoyé avec succès")
                 else:
-                    print("❌ Erreur WhatsApp")
+                    logger.warning("❌ Erreur WhatsApp")
             except Exception as e:
-                print(f"❌ Exception WhatsApp: {e}")
+                logger.warning(f"❌ Exception WhatsApp: {e}")
 
-            print(f"✅ Toutes les alertes traitées pour température hors norme: {t}°C")
+            logger.info(f"✅ Toutes les alertes traitées pour température hors norme: {t}°C")
 
 
 # ---- API incident: état courant ----

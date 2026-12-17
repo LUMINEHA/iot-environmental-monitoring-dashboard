@@ -93,6 +93,16 @@ class AlertTests(AuthenticatedTestCase):
         self.post_reading(15.0)
         self.assertEqual(len(mail.outbox), 0)
 
+    def test_non_utf8_console_does_not_break_alerts(self):
+        """Regression: print() with emojis crashed on Windows consoles (cp1252)."""
+        import io
+        import sys
+        cp1252_console = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        with patch.object(sys, "stdout", cp1252_console):
+            response = self.post_reading(15.0)
+        self.assertEqual(response.status_code, 201)
+        self.telegram.assert_called_once()
+
     def test_alert_failure_does_not_lose_the_reading(self):
         self.telegram.side_effect = RuntimeError("network down")
         self.assertEqual(self.post_reading(15.0).status_code, 201)
