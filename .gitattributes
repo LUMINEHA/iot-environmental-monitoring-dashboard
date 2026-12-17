@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.bat text eol=crlf
+
+# Language statistics: Django templates are page layouts, not application logic
+backend/templates/*.html linguist-detectable=false
