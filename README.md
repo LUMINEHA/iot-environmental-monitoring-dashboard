@@ -24,7 +24,6 @@ operator acknowledgements, and sends alerts by email, Telegram and WhatsApp.
 - [Security](#security)
 - [Known limitations](#known-limitations)
 - [Future improvements](#future-improvements)
-- [My contribution](#my-contribution)
 
 ## Overview
 
@@ -234,11 +233,6 @@ dashboard values and operator acknowledgement (`POST /incident/update/` → 200)
 - Serve the temperature range to the dashboard from the server.
 - Replace the three fixed operator slots with a related acknowledgement model.
 - Production deployment (PostgreSQL, Gunicorn, HTTPS).
-
-## My contribution
-
-<!-- TODO(Hajar): state clearly what you built yourself and, if this was a team project,
-who else contributed and what they did. -->
 
 ## Author
 
